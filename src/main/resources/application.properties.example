@@ -1,0 +1,25 @@
+spring.application.name=civora-backend
+server.port=8080
+
+# MySQL Database Configuration (civora_db)
+spring.datasource.url=jdbc:mysql://localhost:3306/civora_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.username=root
+# Replace YOUR_PASSWORD_HERE with your local MySQL password before running
+spring.datasource.password=YOUR_PASSWORD_HERE
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.open-in-view=false
+
+# File Upload (Complaints)
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=6MB
+app.upload.dir=uploads
+
+# Gemini AI Classification (Replace with your own Gemini API key and preferred model, or set GEMINI_API_KEY env var)
+gemini.api.key=YOUR_GEMINI_KEY_HERE
+gemini.model=gemini-3.8-flash
