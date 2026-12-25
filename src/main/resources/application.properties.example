@@ -1,12 +1,16 @@
 spring.application.name=civora-backend
-server.port=8080
+server.port=${PORT:8080}
 
 # MySQL Database Configuration (civora_db)
-spring.datasource.url=jdbc:mysql://localhost:3306/civora_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+# Supports SSL connections via query parameters in SPRING_DATASOURCE_URL (e.g. sslMode=REQUIRED)
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/civora_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-spring.datasource.username=root
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:root}
 # Replace YOUR_PASSWORD_HERE with your local MySQL password before running
-spring.datasource.password=YOUR_PASSWORD_HERE
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:YOUR_PASSWORD_HERE}
+
+# CORS Allowed Origins (comma-separated)
+app.cors.allowed-origins=${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:4173}
 
 # JPA / Hibernate
 spring.jpa.hibernate.ddl-auto=update
@@ -21,5 +25,5 @@ spring.servlet.multipart.max-request-size=6MB
 app.upload.dir=uploads
 
 # Gemini AI Classification (Replace with your own Gemini API key and preferred model, or set GEMINI_API_KEY env var)
-gemini.api.key=YOUR_GEMINI_KEY_HERE
-gemini.model=gemini-3.8-flash
+gemini.api.key=${GEMINI_API_KEY:YOUR_GEMINI_KEY_HERE}
+gemini.model=${GEMINI_MODEL:gemini-3.8-flash}

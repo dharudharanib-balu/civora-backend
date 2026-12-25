@@ -124,6 +124,24 @@ mvn spring-boot:run
 
 ---
 
+## Deployment
+
+A multi-stage `Dockerfile` (Maven build + Java 17 JRE runtime) and `.dockerignore` are included for container deployments. All runtime settings can be configured with environment variables:
+
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `PORT` | HTTP port the server listens on. | `8080` |
+| `SPRING_DATASOURCE_URL` | MySQL JDBC URL (add SSL params like `sslMode=REQUIRED` for managed MySQL). | `jdbc:mysql://localhost:3306/civora_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
+| `SPRING_DATASOURCE_USERNAME` | MySQL database username. | `root` |
+| `SPRING_DATASOURCE_PASSWORD` | MySQL database password. | *(local value in `application.properties`)* |
+| `CORS_ALLOWED_ORIGINS` | Comma-separated list of allowed frontend origins. | `http://localhost:5173,http://localhost:4173` |
+| `GEMINI_API_KEY` | Google Gemini API key for AI classification. | *(local value in `application.properties`)* |
+| `GEMINI_MODEL` | Gemini model name to use for classification. | `gemini-3.8-flash` (in `application.properties.example`) |
+
+Note: `src/main/resources/application.properties` is excluded from Git and Docker builds; set these environment variables in your deployment platform.
+
+---
+
 ## Seeded Demo Accounts
 
 On startup, `DataSeeder` creates one demo Admin and one demo Officer if they do not already exist:

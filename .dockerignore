@@ -1,0 +1,10 @@
+target/
+uploads/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+.DS_Store
+README.md
+src/main/resources/application.properties
