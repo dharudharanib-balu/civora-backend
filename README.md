@@ -148,8 +148,8 @@ On startup, `DataSeeder` creates one demo Admin and one demo Officer if they do 
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **ADMIN** | `admin@civora.demo` | `Password123` |
-| **OFFICER** | `officer@civora.demo` | `Password123` |
+| **ADMIN** | `admin@civora.demo` | *credentials are provided in the project report* |
+| **OFFICER** | `officer@civora.demo` | *credentials are provided in the project report* |
 
 Citizens register through `POST /api/auth/register` (always assigned `CITIZEN`).
 
@@ -171,8 +171,8 @@ Always creates a user with role `CITIZEN` and a BCrypt-hashed password.
   "fullName": "Aarav Mehta",
   "email": "aarav@civora.demo",
   "mobile": "9876543210",
-  "password": "Password123",
-  "confirmPassword": "Password123",
+  "password": "<your-password>",
+  "confirmPassword": "<your-password>",
   "address": "Ward 12, North Avenue"
 }
 ```
@@ -205,7 +205,7 @@ Validates email, BCrypt password, and verifies that the selected role matches th
 ```json
 {
   "email": "admin@civora.demo",
-  "password": "Password123",
+  "password": "<credentials are provided in the project report>",
   "role": "ADMIN"
 }
 ```

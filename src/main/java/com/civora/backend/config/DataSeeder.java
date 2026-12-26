@@ -14,17 +14,22 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class DataSeeder implements CommandLineRunner {
 
+    private static final String DEFAULT_DEMO_PASSWORD = "Password123";
+
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) {
+        String adminPassword = resolvePassword("DEMO_ADMIN_PASSWORD");
+        String officerPassword = resolvePassword("DEMO_OFFICER_PASSWORD");
+
         seedUserIfMissing(
                 "Vikram Rao",
                 "admin@civora.demo",
                 "9876500990",
                 "Municipal Command Desk, Sector 4",
-                "Password123",
+                adminPassword,
                 Role.ADMIN
         );
 
@@ -33,9 +38,14 @@ public class DataSeeder implements CommandLineRunner {
                 "officer@civora.demo",
                 "9876500112",
                 "Zone B Field Unit, Ward 12",
-                "Password123",
+                officerPassword,
                 Role.OFFICER
         );
+    }
+
+    private String resolvePassword(String envVarName) {
+        String value = System.getenv(envVarName);
+        return (value == null || value.isBlank()) ? DEFAULT_DEMO_PASSWORD : value;
     }
 
     private void seedUserIfMissing(
