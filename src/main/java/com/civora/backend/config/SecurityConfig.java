@@ -56,7 +56,7 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/api/complaints/**", "/api/ai/**", "/uploads/**", "/error").permitAll()
+                        .requestMatchers("/","/api/auth/**", "/api/complaints/**", "/api/ai/**", "/uploads/**", "/error").permitAll()
                         .anyRequest().authenticated()
                 );
 
